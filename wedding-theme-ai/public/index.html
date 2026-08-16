@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wedding Theme AI Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="analyzer-panel">
+        <div class="panel-header">
+          <div class="brand-mark">W</div>
+          <div>
+            <p class="eyebrow">Wedding AI</p>
+            <h1>Theme Analyzer</h1>
+          </div>
+        </div>
+
+        <div class="workflow-steps" aria-label="Analyzer workflow">
+          <span>1. Upload Wedding Card</span>
+          <span>2. Analyze with AI</span>
+          <span>3. Review Theme</span>
+          <span>4. Website Updated</span>
+        </div>
+
+        <div class="upload-section">
+          <label class="upload-label" for="cardUpload">Upload Wedding Card</label>
+          <label class="upload-box" for="cardUpload">
+            <input id="cardUpload" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+            <span>Choose image</span>
+          </label>
+          <div id="imagePreviewWrap" class="image-preview-wrap hidden">
+            <img id="imagePreview" alt="Wedding card preview" />
+          </div>
+        </div>
+
+        <div class="demo-theme-row">
+          <button class="demo-button" data-demo="royal" type="button">Royal</button>
+          <button class="demo-button" data-demo="floral" type="button">Floral</button>
+          <button class="demo-button" data-demo="minimal" type="button">Minimal</button>
+          <button class="demo-button" data-demo="dark-luxury" type="button">Dark Luxury</button>
+        </div>
+
+        <div class="action-row compact-row">
+          <button id="resetThemeButton" class="secondary-button" type="button">Reset Theme</button>
+          <button id="analyzeThemeButton" class="primary-button ai-button" type="button" disabled>Analyze Wedding Card with AI</button>
+        </div>
+
+        <div class="action-row compact-row">
+          <button id="regenerateThemeButton" class="ghost-button" type="button">Regenerate Theme</button>
+        </div>
+
+        <div id="summaryPanel" class="summary-panel hidden" aria-live="polite">
+          <h3>Detected Style</h3>
+          <p id="summaryStyle" class="summary-value">—</p>
+          <div class="summary-row">
+            <span>Primary</span>
+            <div class="summary-color-wrap">
+              <span id="summaryPrimarySwatch" class="summary-swatch"></span>
+              <span id="summaryPrimaryValue">—</span>
+            </div>
+          </div>
+          <div class="summary-row">
+            <span>Secondary</span>
+            <div class="summary-color-wrap">
+              <span id="summarySecondarySwatch" class="summary-swatch"></span>
+              <span id="summarySecondaryValue">—</span>
+            </div>
+          </div>
+          <div class="summary-row">
+            <span>Mood</span>
+            <p id="summaryMood" class="summary-value small">—</p>
+          </div>
+        </div>
+
+        <div class="json-editor-wrap">
+          <label class="editor-label" for="themeJsonInput">Theme JSON</label>
+          <textarea id="themeJsonInput" spellcheck="false"></textarea>
+        </div>
+
+        <div class="action-row">
+          <button id="applyThemeButton" class="primary-button" type="button">Apply Theme</button>
+          <button id="copyJsonButton" class="ghost-button" type="button">Copy JSON</button>
+          <button id="downloadJsonButton" class="ghost-button" type="button">Download JSON</button>
+        </div>
+
+        <div id="statusMessage" class="status-message" aria-live="polite"></div>
+      </aside>
+
+      <main class="wedding-preview" id="weddingPreview" data-style="royal">
+        <div class="preview-shell">
+          <header class="hero">
+            <div class="hero-content">
+              <p class="eyebrow hero-tag">Wedding Invitation</p>
+              <h1>Aslam &amp; Romi</h1>
+              <p class="subtitle">We're Getting Married</p>
+              <div class="date-badge">14 August 2026</div>
+              <button type="button" class="cta-button">View Invitation</button>
+            </div>
+          </header>
+
+          <section class="section couple-section">
+            <div class="section-heading">
+              <span class="section-badge">✦</span>
+              <h2>The Couple</h2>
+            </div>
+            <div class="couple-grid">
+              <article class="person-card bride">
+                <div class="portrait portrait-one" aria-label="Romi portrait placeholder"></div>
+                <h3>Romi</h3>
+                <p>Bride</p>
+              </article>
+
+              <article class="person-card groom">
+                <div class="portrait portrait-two" aria-label="Aslam portrait placeholder"></div>
+                <h3>Aslam</h3>
+                <p>Groom</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="section event-section">
+            <div class="section-heading">
+              <span class="section-badge">✦</span>
+              <h2>Wedding Events</h2>
+            </div>
+
+            <div class="event-list">
+              <div class="event-item">
+                <div class="event-name">Mehndi</div>
+                <div class="event-date">13 August 2026</div>
+              </div>
+              <div class="event-item">
+                <div class="event-name">Nikah</div>
+                <div class="event-date">14 August 2026</div>
+              </div>
+              <div class="event-item">
+                <div class="event-name">Reception</div>
+                <div class="event-date">15 August 2026</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section venue-section">
+            <div class="section-heading">
+              <span class="section-badge">✦</span>
+              <h2>Wedding Venue</h2>
+            </div>
+            <div class="venue-card">
+              <p class="venue-name">Royal Garden Hall</p>
+              <p>Venue details will be shared soon.</p>
+              <p>Private celebration with family and friends.</p>
+            </div>
+          </section>
+
+          <section class="section gallery-section">
+            <div class="section-heading">
+              <span class="section-badge">✦</span>
+              <h2>Gallery</h2>
+            </div>
+            <div class="gallery-grid">
+              <div class="gallery-item gallery-one"></div>
+              <div class="gallery-item gallery-two"></div>
+              <div class="gallery-item gallery-three"></div>
+              <div class="gallery-item gallery-four"></div>
+            </div>
+          </section>
+
+          <section class="section rsvp-section">
+            <div class="section-heading">
+              <span class="section-badge">✦</span>
+              <h2>Join Us</h2>
+            </div>
+            <form class="rsvp-form">
+              <label>
+                <span>Name</span>
+                <input type="text" placeholder="Your name" />
+              </label>
+              <label>
+                <span>Attendance</span>
+                <select>
+                  <option>Joyfully Attending</option>
+                  <option>Regretfully Declining</option>
+                </select>
+              </label>
+              <button type="button" class="submit-button">Submit</button>
+            </form>
+          </section>
+        </div>
+
+        <footer class="site-footer">
+          <span>With Love, Aslam &amp; Romi</span>
+        </footer>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
